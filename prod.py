@@ -122,6 +122,7 @@ for asset in ("css/site.css", "js/site.js"):
         t = open(path).read()
         if f"/{asset}\"" in t: open(path, "w").write(t.replace(f"/{asset}\"", f"/{asset}?v={v}\""))
 shutil.copy(os.path.join("site", "favicon.ico"), os.path.join(OUT, "favicon.ico"))
+shutil.copy(os.path.join("site", "ce96424a92f34a2d848010084f7defce.txt"), os.path.join(OUT, "ce96424a92f34a2d848010084f7defce.txt"))  # IndexNow key
 
 # 301s from the old WordPress addresses
 REDIRECTS = [
