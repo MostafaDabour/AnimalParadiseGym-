@@ -53,6 +53,7 @@ Body rules:
 4. In `content/keyword-plan.json`, set this item's `status` to `"done"` and `published` to today's date.
 5. Commit everything (including `dist/`) with message `Blog: <title>`, then push to `main`. Cloudflare deploys automatically in about a minute.
 6. Wait about 90 seconds, then fetch `https://animalparadisegyms.com/<slug>/` to confirm it is live.
+7. Submit to IndexNow (Bing, Yandex and others): call the OpenSEO tool `submit_indexnow_urls` with projectId `87c49ae4-7188-4d1d-ada4-930ace0d942d` and urls `https://animalparadisegyms.com/<slug>/` and `https://animalparadisegyms.com/blog/`. The key file `ce96424a92f34a2d848010084f7defce.txt` is already hosted at the site root; never delete it.
 
 ## 5. Report
 Finish with a short message: the title, the live link, the target keyword, and the next topic in the plan.
