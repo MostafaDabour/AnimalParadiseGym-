@@ -86,7 +86,7 @@ def head(title, desc, slug, schemas, full):
 
 def nav(active):
     items = "".join(f'<li><a href="{h}"{" aria-current=\"page\"" if h == active else ""}>{t}</a></li>' for h, t in NAV)
-    return f'''<div class="announce"><span class="ann-long">Open every day 4AM to 12AM · Book a free tour</span><span class="ann-short">Open daily 4AM to 12AM · Vineland, NJ</span></div>
+    return f'''<a class="announce" href="december-offer.html" style="display:block;text-decoration:none"><span class="ann-long">December only · First month free + $0 enrollment · <u>Claim it</u></span><span class="ann-short">December: first month free · <u>Claim it</u></span></a>
 <header class="nav" id="nav">
   <div class="wrap">
     <a class="logo" href="index.html" aria-label="Animal Paradise Gyms home"><img src="img/logo.png" alt="Animal Paradise Gyms" width="157" height="46"></a>
@@ -1757,6 +1757,52 @@ bf_thanks("black-friday-coaching.html", "black-friday/coaching", "Free Session W
     "Pick a time for your free personal training session. Chuck will look at your goals and map out your first steps.",
     "https://api.leadconnectorhq.com/widget/bookings/free-personal-training-session-5oipa",
     '<p class="lp-note">Not a member yet? The Black Friday $1 first month and free body scan run until November 30. Ask about it at your session. Personal training is booked separately from membership.</p>')
+
+
+# ---------- December 2026 offer (ads + announce bar, noindex) ----------
+DEC_TERMS = "New members only. First month free and $0 enrollment fee. One guest per new member, free for that member's first month. Offer valid December 1 to 31, 2026. See the front desk for details. Personal training is a separate service from membership."
+DEC_ANGLE_JS = (LP_ANGLE_JS
+    .replace("'Your own space<br>to train. <span class=\"gold\">$1.</span>','The women-only <b>Lioness Den</b>, plus your first month for $1 and a free Fit3D body scan.'", "'Your own space<br>to train. <span class=\"gold\">Free.</span>','The women-only <b>Lioness Den</b>, plus your first month free and $0 enrollment.'")
+    .replace("'Time for you.<br><span class=\"gold\">First month $1.</span>','A place to focus on your strength and your goals. Childcare available, plus a free Fit3D body scan.'", "'Time for you.<br><span class=\"gold\">First month free.</span>','A place to focus on your strength and your goals. Childcare available, and $0 enrollment this month.'")
+    .replace("'Before work, after work, whenever works. Your first month is $1, plus a free Fit3D body scan.'", "'Before work, after work, whenever works. Your first month is free, with $0 enrollment.'")
+    .replace("'Come in, learn the gym at your own pace. Your first month is $1, plus a free Fit3D body scan.'", "'Come in, learn the gym at your own pace. Your first month is free, and you can bring a guest.'")
+    .replace("'Train somewhere<br><span class=\"gold\">serious. $1.</span>','Arsenal, Atlantis, Rogue and an 80-foot turf. Your first month is $1, plus a free Fit3D body scan.'", "'Train somewhere<br><span class=\"gold\">serious. Free.</span>','Arsenal, Atlantis, Rogue and an 80-foot turf. Your first month is free, with $0 enrollment.'")
+    .replace("'Train. Recover.<br><span class=\"gold\">Refuel. $1.</span>','Sauna, recovery room, cafe and supplement store under one roof. First month $1, plus a free Fit3D body scan.'", "'Train. Recover.<br><span class=\"gold\">Refuel. Free.</span>','Sauna, recovery room, cafe and supplement store under one roof. First month free, $0 enrollment.'"))
+assert "$1" not in DEC_ANGLE_JS, "angle copy still has $1"
+_bf = PAGES["black-friday.html"]["body"]
+_dec = _bf
+for a, b in [
+    (LP_ANGLE_JS, DEC_ANGLE_JS),
+    ('<span class="lp-badge">Black Friday · All November</span>', '<span class="lp-badge">December only · New members</span>'),
+    ('<h1 id="lp-h1">Your first month<br><span class="gold">for $1.</span></h1>', '<h1 id="lp-h1">Your first month<br><span class="gold">free.</span></h1>'),
+    ('<p class="lp-plus" id="lp-plus">Plus a <b>free Fit3D body scan</b> so you know exactly where you are starting.</p>', '<p class="lp-plus" id="lp-plus"><b>$0 enrollment fee</b>, and bring a guest free all month.</p>'),
+    ('Claim my $1 month <span aria-hidden="true">→</span></a>\n      <p class="lp-fine">New members only. 12-month agreement required.</p>', 'Claim my free month <span aria-hidden="true">→</span></a>\n      <p class="lp-fine">New members only. Ends December 31.</p>'),
+    ('<form class="lp-quiz" id="claim" novalidate data-bf>', '<form class="lp-quiz" id="claim" novalidate data-bf data-form="dec-membership" data-offer="December first month free + $0 enrollment + free guest" data-base="/december-offer" data-end="2026-12-31T23:59:59-05:00" data-result="You qualify for a free first month." data-result-sub="Plus $0 enrollment and a free guest. Where should we send it? Our team will call you to lock it in." data-cta="Claim my free month">'),
+    ('The $1 first month runs until November 30.', 'The free first month runs until December 31.'),
+    ('You qualify for the $1 first month.', 'You qualify for a free first month.'),
+    ('from 229 Google reviews', 'from 233 Google reviews'),
+    (BF_TERMS, DEC_TERMS),
+    ('<span>Black Friday · All November</span><b>Claim my $1 month →</b>', '<span>December only · New members</span><b>Claim my free month →</b>'),
+]:
+    assert _dec.count(a) >= 1, a[:60]
+    _dec = _dec.replace(a, b)
+assert "$1" not in _dec and "Black Friday" not in _dec and "November" not in _dec, "leftover BF copy"
+PAGES["december-offer.html"] = dict(bare=True,
+    title="December Offer: First Month Free | Animal Paradise Gyms",
+    desc="December only at Animal Paradise Gyms in Vineland, NJ: your first month free, $0 enrollment fee, and bring a guest free all month. New members.",
+    slug="december-offer", schemas=[], body=_dec)
+def dec_thanks(fn, slug, offer, h1, lede, cal, extra):
+    bf_thanks(fn, slug, offer, h1, lede, cal, extra)
+    PAGES[fn]["body"] = PAGES[fn]["body"].replace(BF_TERMS, DEC_TERMS)
+dec_thanks("december-offer-membership.html", "december-offer/membership", "December First Month Free",
+    'Your free month is <span class="gold">reserved.</span>',
+    "Pick a time to come in for your tour. We will set up your membership on the same visit, and you can bring your guest.",
+    "https://api.leadconnectorhq.com/widget/bookings/animal-paradise-gym-tour", "")
+dec_thanks("december-offer-coaching.html", "december-offer/coaching", "Free Session With Chuck",
+    'Your free session with <span class="gold">Chuck.</span>',
+    "Pick a time for your free personal training session. Chuck will look at your goals and map out your first steps.",
+    "https://api.leadconnectorhq.com/widget/bookings/free-personal-training-session-5oipa",
+    '<p class="lp-note">Not a member yet? The first month free and $0 enrollment run until December 31. Ask about it at your session. Personal training is booked separately from membership.</p>')
 
 # ---------- write ----------
 import glob as _glob

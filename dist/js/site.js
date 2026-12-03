@@ -220,9 +220,9 @@
     var num=steps[n].querySelector('.qnum'); if(num) num.textContent=(n<steps.length-1?('Question '+(n+1)+' of '+(steps.length-1)):'Last step');
     if(steps[n].dataset.q==='contact'){
       var pt=route()==='pt';
-      document.getElementById('q-result').textContent=pt?'Great fit for a free session with Chuck.':'You qualify for the $1 first month.';
-      document.getElementById('q-result-sub').textContent=pt?'Your first personal training session is free. Where should we reach you to book it?':'Plus a free Fit3D body scan. Where should we send it? Our team will call you to lock it in.';
-      document.getElementById('bf-submit').textContent=pt?'Book my free session':'Claim my $1 month';
+      document.getElementById('q-result').textContent=pt?'Great fit for a free session with Chuck.':(fm.dataset.result||'You qualify for the $1 first month.');
+      document.getElementById('q-result-sub').textContent=pt?'Your first personal training session is free. Where should we reach you to book it?':(fm.dataset.resultSub||'Plus a free Fit3D body scan. Where should we send it? Our team will call you to lock it in.');
+      document.getElementById('bf-submit').textContent=pt?'Book my free session':(fm.dataset.cta||'Claim my $1 month');
       setTimeout(function(){var f=document.getElementById('bf-first');if(f)f.focus({preventScroll:true})},50);
     }
   }
@@ -237,7 +237,7 @@
   show(0);
 
   // countdown to Nov 30, 11:59 PM Eastern
-  var end=new Date('2026-11-30T23:59:59-05:00').getTime(),cd=document.getElementById('lp-count');
+  var end=new Date(fm.dataset.end||'2026-11-30T23:59:59-05:00').getTime(),cd=document.getElementById('lp-count');
   function tick(){var t=Math.max(0,end-Date.now()),d=Math.floor(t/864e5),h=Math.floor(t%864e5/36e5),m=Math.floor(t%36e5/6e4);
     if(!cd)return;cd.querySelector('[data-u=d]').textContent=d;cd.querySelector('[data-u=h]').textContent=h;cd.querySelector('[data-u=m]').textContent=m;
     if(t<=0)cd.innerHTML='<span>This offer has ended</span>';}
@@ -253,14 +253,14 @@
     else if(d.phone.replace(/\D/g,'').length<10)bad=fm.phone;
     else if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email))bad=fm.email;
     if(bad){ms.hidden=false;ms.textContent='Please check your '+(bad.previousElementSibling?bad.previousElementSibling.textContent.toLowerCase():'details')+'.';bad.focus();return;}
-    var r=route(),form=r==='pt'?'pt-chuck-offer':'bf-membership';
+    var r=route(),form=r==='pt'?'pt-chuck-offer':(fm.dataset.form||'bf-membership');
     var temp=ans.start==='week'?'hot':ans.start==='month'?'warm':'cold';
-    var data=Object.assign({form:form,offer:r==='pt'?'Free personal training session with Chuck':'Black Friday $1 first month + free body scan',
+    var data=Object.assign({form:form,offer:r==='pt'?'Free personal training session with Chuck':(fm.dataset.offer||'Black Friday $1 first month + free body scan'),
       name:d.first_name+' '+d.last_name,goal:ans.goal||'',experience:ans.experience||'',wants_coach:ans.coach||'',start:ans.start||'',lead_temp:temp,
       page:location.pathname,angle:window.APG_ANGLE||'default',source:track.utm_source||'ads'},d,track);
     btn.disabled=true;btn.textContent='Sending...';ms.hidden=true;
     try{sessionStorage.setItem('apg_lead',JSON.stringify({first_name:d.first_name,last_name:d.last_name,email:d.email,phone:d.phone}))}catch(_){}
-    var go=function(){location.href=r==='pt'?'/black-friday/coaching/':'/black-friday/membership/'};
+    var go=function(){location.href=(fm.dataset.base||'/black-friday')+(r==='pt'?'/coaching/':'/membership/')};
     if(!HOOK){ms.hidden=false;ms.textContent='Preview: form not connected.';btn.disabled=false;return;}
     fetch(HOOK,{method:'POST',mode:'no-cors',body:new URLSearchParams(data)}).catch(function(){}).then(function(){
       try{if(window.fbq)fbq('track','Lead',{content_name:form,content_category:temp});}catch(_){}
