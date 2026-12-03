@@ -360,6 +360,11 @@ PAGES["index.html"] = dict(
   </div>
 </section>
 
+<!-- December 2026 offer banner: remove after Dec 31 -->
+<section class="promo-band" aria-label="December offer"><div class="wrap">
+  <a href="december-offer.html" class="promo-link"><picture><source media="(max-width:700px)" srcset="img/promo/december-offer-tall.webp"><img src="img/promo/december-offer-wide.webp" alt="December only for new members: first month free, $0 enrollment fee, bring a guest free all month. Ends December 31." width="1920" height="800" loading="eager" decoding="async"></picture></a>
+</div></section>
+
 <div class="brands" aria-label="Equipment brands on the floor">
   <div class="track">
     <span>ARSENAL</span><span>ATLANTIS</span><span>ROGUE</span><span>BOOTY BUILDER</span><span>STARTRAC</span><span>FIT3D</span>

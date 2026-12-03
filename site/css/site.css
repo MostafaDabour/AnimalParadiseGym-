@@ -659,3 +659,6 @@ a.who-card{text-decoration:none}
 @media (min-width:981px){.lp-sticky{display:none}}
 @media (max-width:980px){.rv-grid{grid-template-columns:1fr}}
 .lp-hero .hero-bg img{color:transparent}
+
+.promo-band{padding:28px 0 8px}.promo-link{display:block;border-radius:22px;overflow:hidden;border:1px solid rgba(212,174,82,.35);box-shadow:0 20px 60px rgba(0,0,0,.45);transition:transform .25s}.promo-link:hover{transform:translateY(-2px)}.promo-link img{display:block;width:100%;height:auto}
+@media (max-width:700px){.promo-band{padding:20px 0 4px}.promo-link{border-radius:16px}}
