@@ -84,9 +84,11 @@ def head(title, desc, slug, schemas, full):
         return f'<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n{meta}\n</head>\n<body>\n'
     return meta + "\n"
 
+import datetime as _dtm0
+ANNOUNCE = '<a class="announce" href="december-offer.html" style="display:block;text-decoration:none"><span class="ann-long">December only · First month free + $0 enrollment · <u>Claim it</u></span><span class="ann-short">First month free · <u>Claim it</u></span></a>' if _dtm0.date.today() <= _dtm0.date(2026, 12, 31) else '<div class="announce"><span class="ann-long">Open every day 4AM to 12AM · Book a free tour</span><span class="ann-short">Open daily 4AM to 12AM · Vineland, NJ</span></div>'
 def nav(active):
     items = "".join(f'<li><a href="{h}"{" aria-current=\"page\"" if h == active else ""}>{t}</a></li>' for h, t in NAV)
-    return f'''<a class="announce" href="december-offer.html" style="display:block;text-decoration:none"><span class="ann-long">December only · First month free + $0 enrollment · <u>Claim it</u></span><span class="ann-short">December: first month free · <u>Claim it</u></span></a>
+    return f'''{ANNOUNCE}
 <header class="nav" id="nav">
   <div class="wrap">
     <a class="logo" href="index.html" aria-label="Animal Paradise Gyms home"><img src="img/logo.png" alt="Animal Paradise Gyms" width="157" height="46"></a>
@@ -325,6 +327,25 @@ def vid(name, label, cap):
 PAGES = {}
 
 # ================= HOME =================
+import datetime as _dtm
+DEC_PROMO = _dtm.date.today() <= _dtm.date(2026, 12, 31)  # December 2026 offer: hero + announce bar revert on the first build in January
+HERO_DEFAULT = f'''      <h1 id="hero-h"><span class="line">Built for strength.</span><span class="line gold">Made for everyone.</span></h1>
+      <p class="hero-sub">Serious equipment. Supportive people. All fitness levels.</p>
+      <p class="lede" style="color:rgba(242,236,223,.82)">South Jersey's best-equipped gym, inside Cumberland Mall in Vineland. Whether you are just starting out, getting back in shape, training for a sport or simply want to feel better, you will find the space, the equipment and a crew that makes you feel welcome.</p>
+      <div class="hero-cta">
+        <a class="btn btn-gold" href="visit.html#tour">Book a free tour {ARROW}</a>
+        <a class="btn btn-glass" href="memberships.html">See memberships</a>
+      </div>'''
+HERO_DEC = f'''      <span class="lp-badge" style="margin:18px 0 0">December only · New members</span>
+      <h1 id="hero-h"><span class="line">First month</span><span class="line gold">free.</span></h1>
+      <p class="hero-sub">$0 enrollment fee. Bring a guest free all month.</p>
+      <p class="lede" style="color:rgba(242,236,223,.82)">South Jersey's best-equipped gym, inside Cumberland Mall in Vineland. Serious equipment, a sauna with every plan and the women-only Lioness Den. New members who join in December get their first month free. Ends December 31.</p>
+      <div class="hero-cta">
+        <a class="btn btn-gold" href="december-offer.html">Claim my free month {ARROW}</a>
+        <a class="btn btn-glass" href="visit.html#tour">Book a free tour</a>
+      </div>'''
+HERO_MAIN = HERO_DEC if DEC_PROMO else HERO_DEFAULT
+
 PAGES["index.html"] = dict(
     title="Gym in Vineland, NJ | Open 4AM to 12AM | Animal Paradise Gyms",
     desc="Full-service gym inside Cumberland Mall, Vineland NJ. Open daily 4AM to midnight. Memberships from $60/mo, no-contract option, women's-only Lioness Den, sauna, personal training. Book a free tour.",
@@ -335,13 +356,7 @@ PAGES["index.html"] = dict(
   <div class="wrap">
     <div>
       <span class="pill" id="status"><i class="dot"></i><span id="status-text">Gym in Vineland, NJ · Cumberland Mall</span></span>
-      <h1 id="hero-h"><span class="line">Built for strength.</span><span class="line gold">Made for everyone.</span></h1>
-      <p class="hero-sub">Serious equipment. Supportive people. All fitness levels.</p>
-      <p class="lede" style="color:rgba(242,236,223,.82)">South Jersey's best-equipped gym, inside Cumberland Mall in Vineland. Whether you are just starting out, getting back in shape, training for a sport or simply want to feel better, you will find the space, the equipment and a crew that makes you feel welcome.</p>
-      <div class="hero-cta">
-        <a class="btn btn-gold" href="visit.html#tour">Book a free tour {ARROW}</a>
-        <a class="btn btn-glass" href="memberships.html">See memberships</a>
-      </div>
+{HERO_MAIN}
       <div class="hero-stats">
         <div class="hs"><b>4AM to 12AM</b><span>Open every day</span></div>
         <div class="hs"><b>$60/mo</b><span>Memberships from</span></div>
@@ -359,11 +374,6 @@ PAGES["index.html"] = dict(
     </form>
   </div>
 </section>
-
-<!-- December 2026 offer banner: remove after Dec 31 -->
-<section class="promo-band" aria-label="December offer"><div class="wrap">
-  <a href="december-offer.html" class="promo-link"><picture><source media="(max-width:700px)" srcset="img/promo/december-offer-tall.webp"><img src="img/promo/december-offer-wide.webp" alt="December only for new members: first month free, $0 enrollment fee, bring a guest free all month. Ends December 31." width="1920" height="800" loading="eager" decoding="async"></picture></a>
-</div></section>
 
 <div class="brands" aria-label="Equipment brands on the floor">
   <div class="track">
