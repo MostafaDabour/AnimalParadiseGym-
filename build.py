@@ -345,6 +345,7 @@ HERO_DEC = f'''      <span class="lp-badge" style="margin:18px 0 0">December onl
         <a class="btn btn-glass" href="visit.html#tour">Book a free tour</a>
       </div>'''
 HERO_MAIN = HERO_DEC if DEC_PROMO else HERO_DEFAULT
+HERO_IMG = ('<div class="ph hero-bg"><img src="img/photos/vineland-gym-squat-racks.webp" alt="Animal Paradise branded squat racks and plates, Vineland NJ" fetchpriority="high" style="object-position:70% 50%" onerror="this.remove()"></div>' if DEC_PROMO else '<div class=\"ph hero-bg\"><img src=\"img/photos/vineland-gym-hero-floor.webp\" alt=\"Main training floor at Animal Paradise Gyms, Vineland NJ\" fetchpriority=\"high\" onerror=\"this.remove()\"></div>')
 
 PAGES["index.html"] = dict(
     title="Gym in Vineland, NJ | Open 4AM to 12AM | Animal Paradise Gyms",
@@ -352,7 +353,7 @@ PAGES["index.html"] = dict(
     slug="", schemas=[GYM_LD, faq_ld(FAQ_HOURS[:1] + FAQ_MEM[:2] + FAQ_TRAIN[:1])],
     body=f'''
 <section class="hero" aria-labelledby="hero-h">
-  <div class="ph hero-bg"><img src="img/photos/vineland-gym-hero-floor.webp" alt="Main training floor at Animal Paradise Gyms, Vineland NJ" fetchpriority="high" onerror="this.remove()"></div>
+  {HERO_IMG}
   <div class="wrap">
     <div>
       <span class="pill" id="status"><i class="dot"></i><span id="status-text">Gym in Vineland, NJ · Cumberland Mall</span></span>
@@ -1788,6 +1789,7 @@ _bf = PAGES["black-friday.html"]["body"]
 _dec = _bf
 for a, b in [
     (LP_ANGLE_JS, DEC_ANGLE_JS),
+    ('<img src="img/photos/vineland-gym-hero-floor.webp"', '<img style="object-position:70% 50%" src="img/photos/vineland-gym-squat-racks.webp"'),
     ('<span class="lp-badge">Black Friday · All November</span>', '<span class="lp-badge">December only · New members</span>'),
     ('<h1 id="lp-h1">Your first month<br><span class="gold">for $1.</span></h1>', '<h1 id="lp-h1">Your first month<br><span class="gold">free.</span></h1>'),
     ('<p class="lp-plus" id="lp-plus">Plus a <b>free Fit3D body scan</b> so you know exactly where you are starting.</p>', '<p class="lp-plus" id="lp-plus"><b>$0 enrollment fee</b>, and bring a guest free all month.</p>'),
